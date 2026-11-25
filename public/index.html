@@ -1,19 +1,19 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
-<link rel="icon" type="image/png" href="/nuevlogo.png?v=2"><link rel="shortcut icon" type="image/png" href="/nuevlogo.png?v=2">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#ffffff">
-<meta name="description" content="K2 Studio. Diseño, desarrollo y protección web para marcas que quieren avanzar. La tecnología avanza. Tu negocio también. Desde Galicia, España. Proyectos desde 85 € IVA incluido.">
-<title>K2 Studio — La tecnología avanza. Tu negocio también.</title>
+<meta name="description" content="K2 Studio. No solo diseñamos webs, resolvemos problemas de negocio. Diseño, desarrollo y protección web para marcas que quieren avanzar. Desde Galicia, España.">
+<title>K2 Studio — Resolvemos problemas, no solo diseñamos webs.</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap');
 
 :root{
   --black:#050505;--white:#fff;--soft:#f3f3f1;--gray:#8c8c8c;--line:#dededb;
   --font:'Manrope',Arial,sans-serif;--navfont:'DM Sans',Arial,sans-serif;
   --mono:'JetBrains Mono','DM Sans',monospace;
+  --serif:'Playfair Display', serif;
   --steel-50:#eef4fa;--steel-100:#d6e4f0;--steel-200:#a8c6df;--steel-300:#6e9ec4;
   --steel-400:#3d7aab;--steel-500:#1f5f94;--steel-600:#154a75;--steel-700:#0e3657;
   --steel-800:#0a2640;--steel-900:#061a2d;
@@ -29,7 +29,7 @@ body{margin:0;background:#fff;color:#090909;font-family:var(--font);-webkit-font
 
 a{color:inherit;text-decoration:none;cursor: none !important;}
 a:visited{color:inherit}
-button, input{cursor: none !important;}
+button, input, textarea, select{cursor: none !important;}
 
 /* CURSOR PERSONALIZADO */
 #custom-cursor {
@@ -63,56 +63,23 @@ header{height:88px;background:#fff;display:flex;align-items:center;position:rela
 .nav-start:hover{background:#333;transform:translateY(-2px)}
 .menu{display:none;border:0;background:none;font-size:25px;cursor:pointer}
 
-/* ============================================================
-   HERO CON EFECTO SCROLL (SIN STICKY, EVITA SOLAPAMIENTOS)
-   ============================================================ */
-.hero{
-  margin:10px 16px 0;
-  min-height:min(790px,calc(100svh - 110px));
-  height:calc(100svh - 110px);
-  max-height:950px;
-  position:relative; /* Eliminado el sticky para evitar el bug */
-  overflow:hidden;
-  border-radius:0 0 15px 15px;
-  background:#080808;
-  color:#fff;
-  isolation:isolate;
-  transform-origin: center top; /* Se encoge desde arriba */
-  will-change: transform, border-radius;
-  z-index: 1;
-}
+/* HERO */
+.hero{margin:10px 16px 0;min-height:min(790px,calc(100svh - 110px));height:calc(100svh - 110px);max-height:950px;position:relative;overflow:hidden;border-radius:0 0 15px 15px;background:#080808;color:#fff;isolation:isolate;transform-origin: center top;will-change: transform, border-radius;z-index: 1;}
 .hero-media-wrapper{position:absolute;inset:0;z-index:-2;overflow:hidden;}
-.hero-media-slide {
-  position: absolute; inset: 0; opacity: 0; background-size: cover; background-position: center;
-  transition: opacity 2.5s ease-in-out; animation: kenBurns 20s infinite alternate;
-}
+.hero-media-slide {position: absolute; inset: 0; opacity: 0; background-size: cover; background-position: center;transition: opacity 2.5s ease-in-out; animation: kenBurns 20s infinite alternate;}
 .hero-media-slide.active { opacity: .64; }
-
 .hero-media-slide:nth-child(1) { background-image: url('https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=2200&q=90'); }
 .hero-media-slide:nth-child(2) { background-image: url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=2200&q=90'); }
 .hero-media-slide:nth-child(3) { background-image: url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=2200&q=90'); }
-
-@keyframes kenBurns {
-  0% { transform: scale(1) translate(0, 0); }
-  100% { transform: scale(1.1) translate(-2%, -1%); }
-}
-
+@keyframes kenBurns {0% { transform: scale(1) translate(0, 0); }100% { transform: scale(1.1) translate(-2%, -1%); }}
 .hero-media-slide::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.16), rgba(0,0,0,0.15) 35%, rgba(0,0,0,0.72)); }
 .hero-grain{position:absolute;inset:0;z-index:-1;opacity:.22;pointer-events:none;background-image:radial-gradient(rgba(255,255,255,.65) .7px,transparent .7px);background-size:35px 35px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
 .hero:before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse 80% 60% at 70% 30%,var(--steel-glow) 0%,transparent 70%);pointer-events:none;opacity:.7}
 .hero-content{height:100%;display:flex;align-items:center;justify-content:center;text-align:center;padding:80px 7%;position:relative}
 .hero h1{font-size:clamp(46px,7vw,100px);line-height:1.04;letter-spacing:-.075em;font-weight:400;max-width:1200px;margin:0 auto;text-wrap:balance;color:#fff;}
 .hero h1 span{display:block}
-.hero h1 .steel-word{
-  position: relative; background:var(--steel-grad); -webkit-background-clip:text; background-clip:text;
-  -webkit-text-fill-color:transparent; font-family:var(--mono); font-weight:600;
-  letter-spacing:-.04em; background-size:200% 200%; animation:steelShift 7s ease infinite;
-}
-.hero h1 .steel-word::after {
-  content: ""; position: absolute; top: 0; left: -100%; width: 50%; height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.8), transparent);
-  transform: skewX(-20deg); animation: textShine 4s infinite;
-}
+.hero h1 .steel-word{position: relative; background:var(--steel-grad); -webkit-background-clip:text; background-clip:text;-webkit-text-fill-color:transparent; font-family:var(--mono); font-weight:600;letter-spacing:-.04em; background-size:200% 200%; animation:steelShift 7s ease infinite;}
+.hero h1 .steel-word::after {content: ""; position: absolute; top: 0; left: -100%; width: 50%; height: 100%;background: linear-gradient(90deg, transparent, rgba(255,255,255,0.8), transparent);transform: skewX(-20deg); animation: textShine 4s infinite;}
 @keyframes textShine { 0% { left: -100%; } 20% { left: 200%; } 100% { left: 200%; } }
 .hero-bottom{position:absolute;bottom:34px;left:42px;right:42px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#eee;transition:opacity 0.2s ease;}
 .scroll-cue{display:flex;align-items:center;gap:18px}
@@ -152,7 +119,7 @@ header{height:88px;background:#fff;display:flex;align-items:center;position:rela
 .section-divider{height:2px;width:0;background:var(--steel-grad);margin:0 auto;transition:width 1.4s cubic-bezier(.2,.7,.2,1);box-shadow:0 0 20px var(--steel-glow)}
 .section-divider.in{width:min(80%,1200px)}
 
-/* SHOWCASE */
+/* SHOWCASE ESTILO FORBES */
 .showcase{background:#080808;color:white;padding:120px 0 140px;overflow:hidden;position:relative;}
 .showcase:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 40% at 50% 60%,rgba(31,95,148,.12) 0%,transparent 70%);pointer-events:none}
 .showcase-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:62px;position:relative;z-index:2}
@@ -160,23 +127,41 @@ header{height:88px;background:#fff;display:flex;align-items:center;position:rela
 .showcase-head h2 em{font-style:normal;font-family:var(--mono);background:var(--steel-grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-weight:600}
 .showcase-head p{max-width:320px;color:#999;font-size:13px;line-height:1.8;margin:0}
 
-.carousel-wrap{position:relative;width:100%;overflow:hidden;padding:20px 0;mask-image:linear-gradient(90deg,transparent 0%,black 8%,black 92%,transparent 100%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,black 8%,black 92%,transparent 100%)}
-.carousel-track{display:flex;gap:14px;width:max-content;animation:scrollBrands 50s linear infinite;will-change:transform}
-.carousel-wrap:hover .carousel-track{animation-play-state:paused}
-@keyframes scrollBrands{0%{transform:translateX(0) skewX(0deg)}50%{transform:translateX(-25%) skewX(-1.2deg)}100%{transform:translateX(-50%) skewX(0deg)}}
-
-.brand-card{width:240px;height:280px;flex-shrink:0;position:relative;overflow:hidden;border-radius:10px;background:#171717;isolation:isolate;transition:transform .6s cubic-bezier(.2,.7,.2,1),box-shadow .6s;animation:cardBreathe 7s ease-in-out infinite;will-change:transform;pointer-events:none;}
-.brand-card:nth-child(3n+1){animation-delay:0s}
-.brand-card:nth-child(3n+2){animation-delay:.9s}
-.brand-card:nth-child(3n+3){animation-delay:1.8s}
-.brand-card .brand-bg{position:absolute;inset:0;z-index:-2}
-.brand-card .brand-bg img{width:100%;height:100%;object-fit:cover;filter:grayscale(1);opacity:.55;transition:transform 1s cubic-bezier(.2,.7,.2,1),opacity .6s,filter .6s}
-.brand-card:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(6,26,45,.92),rgba(6,26,45,.15) 65%)}
-.brand-card:before{content:"";position:absolute;top:0;left:-120%;width:80%;height:100%;background:linear-gradient(100deg,transparent,rgba(168,198,223,.22),transparent);transform:skewX(-18deg);transition:left .8s ease;z-index:1;pointer-events:none}
-.brand-card .brand-info{position:absolute;left:18px;right:18px;bottom:18px;z-index:2;transition:transform .5s ease}
-.brand-cat{font-family:var(--mono);font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:var(--steel-200)}
-.brand-card h3{font-size:22px;letter-spacing:-.06em;font-weight:400;margin:6px 0 0;color:#fff;line-height:1.1}
-@keyframes cardBreathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.text-carousel-wrap {
+  position: relative; width: 100%; overflow: hidden; padding: 20px 0;
+  mask-image: linear-gradient(90deg, transparent 0%, black 10%, black 90%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, black 10%, black 90%, transparent 100%);
+}
+.text-carousel-track {
+  display: flex; align-items: center; width: max-content;
+  animation: scrollText 45s linear infinite;
+  will-change: transform;
+}
+.text-carousel-wrap:hover .text-carousel-track { animation-play-state: paused; }
+@keyframes scrollText {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.text-brand-item {
+  font-family: var(--serif);
+  font-size: clamp(32px, 4vw, 56px);
+  color: rgba(255,255,255,0.4);
+  padding: 0 40px;
+  transition: color 0.4s ease, transform 0.4s ease, text-shadow 0.4s ease;
+  cursor: default;
+  white-space: nowrap;
+  position: relative;
+}
+.text-brand-item:hover {
+  color: #fff;
+  transform: scale(1.05);
+  text-shadow: 0 0 30px rgba(110,158,196,0.6);
+}
+.text-brand-item::after {
+  content: ""; position: absolute; bottom: 10px; left: 40px; right: 40px; height: 1px;
+  background: var(--steel-400); transform: scaleX(0); transition: transform 0.4s ease;
+}
+.text-brand-item:hover::after { transform: scaleX(1); }
 
 /* MAPA GALICIA */
 .map-section{background:linear-gradient(180deg,#050505 0%,#0a1a28 50%,#050505 100%);color:#fff;padding:130px 0 140px;position:relative;overflow:hidden;}
@@ -252,139 +237,88 @@ header{height:88px;background:#fff;display:flex;align-items:center;position:rela
 .quality-card li {font-size: 12px;color: #ddd;display: flex;align-items: center;gap: 8px;}
 .quality-card li:before {content: "✓";color: var(--steel-300);font-weight: bold;}
 
-/* PRICE */
-.price{background:#fff;padding:135px 0;}
-.price-inner{display:grid;grid-template-columns:1.1fr .9fr;gap:90px;align-items:center}
-.price h2{font-size:clamp(48px,7vw,90px);line-height:.95;letter-spacing:-.085em;font-weight:400;margin:20px 0 25px;color:#090909;}
-.price h2 em{font-style:normal;font-family:var(--mono);background:var(--steel-grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-weight:600}
-.price-copy{font-size:14px;line-height:1.9;color:#777;max-width:480px}
-.price-problem{margin-top:30px;padding:22px 24px;border-left:2px solid var(--steel-400);background:var(--steel-50);border-radius:0 8px 8px 0;transition:transform .5s ease,box-shadow .5s ease}
-.price-problem:hover{transform:translateX(6px);box-shadow:0 12px 30px rgba(31,95,148,.12)}
-.price-problem .mono{color:var(--steel-600);margin-bottom:10px;display:block}
-.price-problem p{font-size:13px;line-height:1.8;color:#555;margin:0}
-.price-problem strong{color:var(--steel-700);font-weight:600}
-.price-card{background:#f3f3f1;border-radius:8px;padding:37px;position:relative;overflow:hidden;transition:transform .5s ease,box-shadow .5s ease}
-.price-card:hover{transform:translateY(-6px);box-shadow:0 24px 50px rgba(0,0,0,.1)}
-.price-card:before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--steel-grad);background-size:200% 200%;animation:steelShift 6s ease infinite}
-.price-card .label{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--steel-600);text-transform:uppercase}
-.amount{font-size:clamp(65px,8vw,100px);letter-spacing:-.09em;font-weight:400;margin:18px 0 0}
-.amount small{font-size:15px;letter-spacing:0;color:#777}
-.tax{font-family:var(--mono);font-size:10px;color:#777;letter-spacing:.1em}
-.price-rule{height:1px;background:#d7d7d3;margin:28px 0}
-.price-points{list-style:none;padding:0;margin:0 0 28px;display:grid;gap:14px;font-size:12px;color:#555}
-.price-points li:before{content:"↗";margin-right:12px;color:var(--steel-500)}
-.black-button{display:flex;align-items:center;justify-content:space-between;background:#050505;color:#fff;padding:17px 19px;border-radius:5px;font-size:12px;transition:.35s;font-family:var(--mono);letter-spacing:.06em;position:relative;overflow:hidden}
-.black-button:before{content:"";position:absolute;top:0;left:-120%;width:80%;height:100%;background:linear-gradient(100deg,transparent,rgba(168,198,223,.35),transparent);transform:skewX(-18deg);transition:left .8s ease}
-.black-button:hover:before{left:140%}
-.black-button:hover{background:var(--steel-600);transform:translateY(-3px)}
-.black-button.steel{background:var(--steel-grad);background-size:200% 200%;animation:steelShift 6s ease infinite}
-.black-button span{transition:transform .35s ease}
-.black-button:hover span{transform:translate(4px,-4px)}
-
 /* ============================================================
-   PANEL DE REFERIDOS (ESTILO CORPORATIVO PREMIUM)
+   PRICE (NUEVA ESTRATEGIA DE 3 PLANES)
    ============================================================ */
-.referral {
-  background: #fafafa;
-  padding: 135px 0;
-  position: relative;
-  overflow: hidden;
-  border-top: 1px solid #eee;
-  border-bottom: 1px solid #eee;
+.price{background:#fff;padding:135px 0;}
+.price-head{text-align:center;margin-bottom:70px;}
+.price-head h2{font-size:clamp(42px,6vw,76px);line-height:1.05;letter-spacing:-.06em;font-weight:400;margin:14px 0 20px;color:#090909;}
+.price-head h2 em{font-style:normal;font-family:var(--mono);background:var(--steel-grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-weight:600;}
+.price-head p{font-size:15px;line-height:1.8;color:#666;max-width:600px;margin:0 auto;}
+
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:stretch;}
+.price-plan{
+  background:#f9f9f8;border:1px solid #e0e0dc;border-radius:16px;padding:40px 30px;
+  position:relative;overflow:hidden;transition:transform .4s ease,box-shadow .4s ease,border-color .4s ease;
+  display:flex;flex-direction:column;
 }
-.referral::before {
-  content: "";
-  position: absolute; inset: 0;
-  background-image: radial-gradient(rgba(31,95,148,0.05) 1px, transparent 1px);
-  background-size: 40px 40px;
-  pointer-events: none;
+.price-plan:hover{transform:translateY(-10px);box-shadow:0 24px 50px rgba(0,0,0,0.08);border-color:var(--steel-300);}
+.price-plan.highlight{border:2px solid var(--steel-500);background:linear-gradient(180deg, #ffffff 0%, #f4f8fc 100%);box-shadow:0 20px 40px rgba(31,95,148,.12);transform:scale(1.03);z-index:2;}
+.price-plan.highlight:hover{transform:scale(1.05) translateY(-10px);box-shadow:0 30px 60px rgba(31,95,148,.2);}
+
+.plan-badge{
+  display:inline-block;padding:6px 14px;border-radius:100px;font-family:var(--mono);font-size:10px;
+  letter-spacing:.1em;text-transform:uppercase;margin-bottom:20px;align-self:flex-start;
 }
+.plan-badge.basic{background:#eef4fa;color:var(--steel-600);}
+.plan-badge.pro{background:var(--steel-grad);color:#fff;}
+.plan-badge.premium{background:#050505;color:#fff;}
+
+.plan-name{font-size:22px;font-weight:600;letter-spacing:-.03em;margin:0 0 10px;color:#111;}
+.plan-desc{font-size:13px;line-height:1.6;color:#666;margin:0 0 24px;flex-grow:1;}
+.plan-price{display:flex;align-items:baseline;gap:6px;margin-bottom:4px;}
+.plan-price .amount{font-size:56px;font-weight:400;letter-spacing:-.06em;color:#050505;line-height:1;}
+.plan-price .currency{font-size:20px;font-weight:500;color:#050505;}
+.plan-tax{font-family:var(--mono);font-size:10px;color:#999;letter-spacing:.1em;margin-bottom:24px;display:block;}
+.plan-rule{height:1px;background:#e0e0dc;margin:0 0 24px;}
+.plan-features{list-style:none;padding:0;margin:0 0 30px;display:grid;gap:12px;flex-grow:1;}
+.plan-features li{font-size:13px;color:#444;display:flex;align-items:flex-start;gap:10px;line-height:1.5;}
+.plan-features li svg{width:16px;height:16px;flex-shrink:0;margin-top:2px;stroke:var(--steel-500);fill:none;stroke-width:2.5;}
+.plan-features li strong{color:#111;font-weight:600;}
+.plan-cta{
+  display:block;width:100%;padding:16px;border-radius:8px;text-align:center;
+  font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.05em;
+  transition:.3s;text-decoration:none;position:relative;overflow:hidden;
+}
+.plan-cta.basic{background:#050505;color:#fff;}
+.plan-cta.pro{background:var(--steel-grad);color:#fff;box-shadow:0 10px 20px rgba(31,95,148,.3);}
+.plan-cta.premium{background:#050505;color:#fff;}
+.plan-cta:hover{transform:translateY(-3px);opacity:.9;}
+.plan-cta.pro:hover{box-shadow:0 16px 30px rgba(31,95,148,.4);}
+
+.price-note{text-align:center;margin-top:50px;font-size:13px;color:#777;line-height:1.8;max-width:700px;margin-left:auto;margin-right:auto;}
+.price-note strong{color:#050505;}
+
+/* PANEL DE REFERIDOS */
+.referral {background: #fafafa;padding: 135px 0;position: relative;overflow: hidden;border-top: 1px solid #eee;border-bottom: 1px solid #eee;}
+.referral::before {content: "";position: absolute; inset: 0;background-image: radial-gradient(rgba(31,95,148,0.05) 1px, transparent 1px);background-size: 40px 40px;pointer-events: none;}
 .referral-inner { position: relative; z-index: 2; max-width: 1100px; margin: 0 auto; }
 .referral-head { text-align: center; margin-bottom: 70px; }
 .referral-head .mono { color: var(--steel-500); margin-bottom: 16px; display: block; font-weight: 600; }
 .referral-head h2 { font-size: clamp(42px, 6vw, 80px); line-height: 1.05; letter-spacing: -.06em; font-weight: 400; margin: 0 0 20px; color: #050505; }
 .referral-head h2 em { font-style: normal; font-family: var(--mono); background: var(--steel-grad); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; font-weight: 600; }
 .referral-head p { font-size: 16px; line-height: 1.8; color: #555; max-width: 600px; margin: 0 auto; }
-
-.referral-visual {
-  display: flex; align-items: center; justify-content: center; gap: 20px; margin-bottom: 70px; flex-wrap: wrap;
-}
-.ref-card {
-  background: #fff;
-  border: 1px solid rgba(0,0,0,0.06);
-  border-radius: 20px;
-  padding: 32px;
-  width: 260px;
-  text-align: center;
-  position: relative;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.03);
-  transition: transform .4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow .4s ease, border-color .4s ease;
-  opacity: 0; transform: translateY(40px) scale(0.95);
-}
+.referral-visual { display: flex; align-items: center; justify-content: center; gap: 20px; margin-bottom: 70px; flex-wrap: wrap;}
+.ref-card { background: #fff;border: 1px solid rgba(0,0,0,0.06);border-radius: 20px;padding: 32px;width: 260px;text-align: center;position: relative;box-shadow: 0 10px 30px rgba(0,0,0,0.03);transition: transform .4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow .4s ease, border-color .4s ease;opacity: 0; transform: translateY(40px) scale(0.95);}
 .ref-card.reveal-in { opacity: 1; transform: translateY(0) scale(1); }
-.ref-card:hover {
-  transform: translateY(-10px) scale(1.02);
-  box-shadow: 0 24px 50px rgba(0,0,0,0.08);
-  border-color: var(--steel-300);
-}
-.ref-card .icon {
-  width: 64px; height: 64px; border-radius: 50%; background: #f4f4f4; border: 1px solid #eee;
-  display: grid; place-items: center; margin: 0 auto 20px;
-  font-family: var(--mono); font-size: 20px; font-weight: 600; color: #555;
-  transition: .4s; position: relative;
-}
+.ref-card:hover { transform: translateY(-10px) scale(1.02); box-shadow: 0 24px 50px rgba(0,0,0,0.08); border-color: var(--steel-300); }
+.ref-card .icon { width: 64px; height: 64px; border-radius: 50%; background: #f4f4f4; border: 1px solid #eee; display: grid; place-items: center; margin: 0 auto 20px; font-family: var(--mono); font-size: 20px; font-weight: 600; color: #555; transition: .4s; position: relative; }
 .ref-card:hover .icon { transform: scale(1.1) rotate(5deg); background: var(--steel-50); color: var(--steel-600); border-color: var(--steel-200); }
 .ref-card h4 { font-size: 18px; font-weight: 600; color: #111; margin: 0 0 8px; letter-spacing: -.02em; }
 .ref-card p { font-size: 13px; color: #666; line-height: 1.6; margin: 0; }
-
-/* Tarjeta Ganadora */
-.ref-card.highlight {
-  border: 2px solid var(--steel-500);
-  background: linear-gradient(180deg, #ffffff 0%, #f4f8fc 100%);
-  box-shadow: 0 20px 40px rgba(31,95,148,.12);
-  transform: scale(1.05);
-  z-index: 2;
-}
+.ref-card.highlight { border: 2px solid var(--steel-500); background: linear-gradient(180deg, #ffffff 0%, #f4f8fc 100%); box-shadow: 0 20px 40px rgba(31,95,148,.12); transform: scale(1.05); z-index: 2; }
 .ref-card.highlight.reveal-in { transform: scale(1.05) translateY(0); }
 .ref-card.highlight:hover { transform: scale(1.08) translateY(-10px); box-shadow: 0 30px 60px rgba(31,95,148,.2); }
 .ref-card.highlight h4 { color: var(--steel-700); font-size: 20px; }
 .ref-card.highlight p { color: #444; }
 .ref-card.highlight strong { color: var(--steel-600); font-weight: 700; }
-.ref-card.highlight .icon {
-  background: var(--steel-grad); color: #fff; border: none; box-shadow: 0 10px 20px rgba(31,95,148,.3);
-  animation: floatStar 3s ease-in-out infinite;
-}
-@keyframes floatStar {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
-}
-
-.ref-plus, .ref-arrow {
-  font-size: 32px; color: var(--steel-400); opacity: 0.8;
-  animation: pulseOpacity 2s infinite alternate;
-}
-@keyframes pulseOpacity {
-  0% { opacity: 0.4; transform: scale(0.9); }
-  100% { opacity: 1; transform: scale(1.1); }
-}
-
-/* CTA WHATSAPP PREMIUM */
-.referral-cta {
-  display: flex; justify-content: center; margin-top: 40px;
-}
-.referral-cta .wa-button {
-  display: inline-flex; align-items: center; justify-content: center; gap: 12px;
-  background: var(--wa-grad); color: #fff;
-  padding: 20px 40px; border-radius: 100px;
-  font-family: var(--mono); font-size: 14px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
-  box-shadow: 0 16px 40px rgba(37, 211, 102, 0.4);
-  transition: .35s; position: relative; overflow: hidden;
-}
-.referral-cta .wa-button:before {
-  content: ""; position: absolute; top: 0; left: -120%; width: 80%; height: 100%;
-  background: linear-gradient(100deg, transparent, rgba(255,255,255,.4), transparent);
-  transform: skewX(-18deg); transition: left .8s ease;
-}
+.ref-card.highlight .icon { background: var(--steel-grad); color: #fff; border: none; box-shadow: 0 10px 20px rgba(31,95,148,.3); animation: floatStar 3s ease-in-out infinite; }
+@keyframes floatStar { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+.ref-plus, .ref-arrow { font-size: 32px; color: var(--steel-400); opacity: 0.8; animation: pulseOpacity 2s infinite alternate; }
+@keyframes pulseOpacity { 0% { opacity: 0.4; transform: scale(0.9); } 100% { opacity: 1; transform: scale(1.1); } }
+.referral-cta { display: flex; justify-content: center; margin-top: 40px; }
+.referral-cta .wa-button { display: inline-flex; align-items: center; justify-content: center; gap: 12px; background: var(--wa-grad); color: #fff; padding: 20px 40px; border-radius: 100px; font-family: var(--mono); font-size: 14px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; box-shadow: 0 16px 40px rgba(37, 211, 102, 0.4); transition: .35s; position: relative; overflow: hidden; }
+.referral-cta .wa-button:before { content: ""; position: absolute; top: 0; left: -120%; width: 80%; height: 100%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.4), transparent); transform: skewX(-18deg); transition: left .8s ease; }
 .referral-cta .wa-button:hover:before { left: 140%; }
 .referral-cta .wa-button:hover { transform: translateY(-4px) scale(1.02); box-shadow: 0 24px 50px rgba(37, 211, 102, 0.5); }
 .referral-cta .wa-button svg { width: 24px; height: 24px; fill: currentColor; }
@@ -402,7 +336,7 @@ header{height:88px;background:#fff;display:flex;align-items:center;position:rela
 .process-row h3{font-size:25px;letter-spacing:-.05em;font-weight:400;margin:0;color:#fff;}
 .process-row p{font-size:12px;line-height:1.8;color:#999;margin:0;max-width:400px}
 
-/* CONTACT */
+/* CONTACT CON FORMULARIO */
 .contact{position:relative;background:radial-gradient(ellipse 60% 50% at 50% 0%,rgba(31,95,148,.10) 0%,transparent 60%),radial-gradient(ellipse 40% 40% at 80% 100%,rgba(110,158,196,.08) 0%,transparent 60%),#fff;padding:150px 0 140px;text-align:center;overflow:hidden;}
 .contact:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(10,38,64,.05) .6px,transparent .6px);background-size:30px 30px;mask-image:linear-gradient(to bottom,transparent,black 30%,black 70%,transparent);pointer-events:none}
 .contact-inner{position:relative;z-index:2;max-width:900px;margin:0 auto}
@@ -411,15 +345,49 @@ header{height:88px;background:#fff;display:flex;align-items:center;position:rela
 .contact h2{font-size:clamp(50px,8vw,108px);line-height:.96;letter-spacing:-.085em;font-weight:400;max-width:1000px;margin:0 auto 28px;color:#090909;}
 .contact h2 em{font-style:normal;font-family:var(--mono);background:var(--steel-grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-weight:600;background-size:200% 200%;animation:steelShift 7s ease infinite}
 .contact p{font-size:15px;line-height:1.8;color:#666;max-width:520px;margin:0 auto 40px}
-.contact-actions{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-bottom:50px}
-.contact-cta{display:inline-flex;align-items:center;gap:12px;background:var(--steel-500);color:#fff;padding:18px 32px;border-radius:12px;font-family:var(--mono);font-size:13px;font-weight:600;letter-spacing:.04em;transition:.35s;position:relative;overflow:hidden;box-shadow:0 14px 34px rgba(31,95,148,.35);}
-.contact-cta:before{content:"";position:absolute;top:0;left:-120%;width:80%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-18deg);transition:left .8s ease}
-.contact-cta:hover:before{left:140%}
-.contact-cta:hover{transform:translateY(-3px);box-shadow:0 20px 44px rgba(31,95,148,.45);background:var(--steel-600)}
-.contact-cta svg{width:20px;height:20px;fill:#fff}
-.contact-cta.secondary{background:#fff;color:#090909;border:1px solid #d5d5d5;box-shadow:0 10px 26px rgba(0,0,0,.06)}
-.contact-cta.secondary:hover{border-color:var(--steel-400);color:var(--steel-600);box-shadow:0 16px 34px rgba(31,95,148,.15)}
-.contact-cta.secondary svg{fill:currentColor}
+
+/* Formulario */
+.contact-form {
+  max-width: 600px; margin: 0 auto 60px; text-align: left;
+  background: #fff; padding: 40px; border-radius: 16px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.06); border: 1px solid #eee;
+}
+.form-group { margin-bottom: 20px; }
+.form-group label { display: block; font-family: var(--mono); font-size: 11px; letter-spacing: .1em; color: #555; margin-bottom: 8px; text-transform: uppercase; }
+.form-group input, .form-group textarea {
+  width: 100%; padding: 14px 16px; border: 1px solid #ddd; border-radius: 8px;
+  font-family: var(--font); font-size: 14px; color: #111; background: #fafafa;
+  transition: .3s;
+}
+.form-group input:focus, .form-group textarea:focus {
+  outline: none; border-color: var(--steel-400); background: #fff;
+  box-shadow: 0 0 0 3px rgba(31,95,148,.1);
+}
+.form-group textarea { resize: vertical; min-height: 120px; }
+.form-submit {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  width: 100%; padding: 18px; background: var(--steel-grad); color: #fff;
+  border: none; border-radius: 8px; font-family: var(--mono); font-size: 14px; font-weight: 600;
+  letter-spacing: .05em; cursor: pointer; transition: .3s;
+  box-shadow: 0 10px 30px rgba(31,95,148,.3);
+}
+.form-submit:hover { transform: translateY(-3px); box-shadow: 0 16px 40px rgba(31,95,148,.4); }
+.form-submit:disabled { opacity: 0.7; cursor: not-allowed; transform: none; }
+
+/* Urgencia (WhatsApp) */
+.contact-urgency {
+  margin-top: 40px; padding-top: 30px; border-top: 1px dashed #ddd;
+  text-align: center;
+}
+.contact-urgency .mono { color: #999; margin-bottom: 16px; display: block; }
+.contact-cta.urgent {
+  background: #050505; color: #fff; display: inline-flex; align-items: center; gap: 10px;
+  padding: 16px 32px; border-radius: 100px; font-family: var(--mono); font-size: 13px;
+  font-weight: 600; letter-spacing: .04em; transition: .3s; box-shadow: 0 10px 26px rgba(0,0,0,.2);
+}
+.contact-cta.urgent:hover { background: var(--wa-grad); transform: translateY(-3px); box-shadow: 0 16px 34px rgba(37,211,102,.3); }
+.contact-cta.urgent svg { width: 20px; height: 20px; fill: currentColor; }
+
 .contact-info{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:820px;margin:0 auto}
 .contact-info-card{background:rgba(255,255,255,.7);border:1px solid #e6e6e3;border-radius:12px;padding:20px 18px;text-align:left;transition:.4s;backdrop-filter:blur(8px)}
 .contact-info-card:hover{transform:translateY(-4px);border-color:var(--steel-300);box-shadow:0 16px 34px rgba(31,95,148,.1)}
@@ -429,15 +397,43 @@ header{height:88px;background:#fff;display:flex;align-items:center;position:rela
 .contact-location{margin-top:44px;font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--steel-500);text-transform:uppercase;display:flex;align-items:center;justify-content:center;gap:10px}
 .contact-location:before,.contact-location:after{content:"";width:40px;height:1px;background:var(--steel-300);opacity:.5}
 
-/* FOOTER */
+/* FOOTER CON LEGALES */
 footer{background:#050505;color:#fff;padding:36px 0;}
-.footer-row{display:flex;align-items:center;justify-content:space-between;gap:25px}
+.footer-row{display:flex;align-items:center;justify-content:space-between;gap:25px;flex-wrap:wrap;}
 .footer-brand{display:flex;align-items:center;gap:10px;font-size:23px;letter-spacing:-1.5px;color:#fff;}
 .footer-brand svg{stroke:#fff;}
-.footer-links{display:flex;gap:24px;font-size:11px;color:#aaa}
-.footer-links a{color:#aaa;}
+.footer-links{display:flex;gap:24px;font-size:11px;color:#aaa; flex-wrap: wrap;}
+.footer-links a{color:#aaa; transition: color .2s;}
 .footer-links a:hover{color:#fff;}
 .copyright{font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:#777}
+.legal-links { display: flex; gap: 20px; font-size: 11px; }
+.legal-links button { background: none; border: none; color: #777; cursor: pointer; font-family: var(--font); padding: 0; transition: color .2s; }
+.legal-links button:hover { color: #fff; }
+
+/* MODALES LEGALES */
+.legal-modal {
+  position: fixed; inset: 0; z-index: 2000; display: flex; align-items: center; justify-content: center;
+  background: rgba(0,0,0,0.8); backdrop-filter: blur(10px); padding: 24px;
+  opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s;
+}
+.legal-modal.open { opacity: 1; visibility: visible; }
+.legal-card {
+  background: #fff; color: #111; max-width: 700px; width: 100%; max-height: 80vh; overflow-y: auto;
+  padding: 40px; border-radius: 12px; position: relative; text-align: left;
+  box-shadow: 0 40px 100px rgba(0,0,0,0.5);
+  transform: translateY(20px); transition: transform .4s ease;
+}
+.legal-modal.open .legal-card { transform: translateY(0); }
+.legal-card h2 { font-size: 28px; font-weight: 600; margin: 0 0 20px; color: #000; }
+.legal-card h3 { font-size: 16px; font-weight: 600; margin: 24px 0 8px; color: #333; }
+.legal-card p, .legal-card li { font-size: 13px; line-height: 1.7; color: #555; margin: 0 0 12px; }
+.legal-card ul { padding-left: 20px; margin-bottom: 16px; }
+.legal-close {
+  position: absolute; top: 16px; right: 16px; width: 32px; height: 32px;
+  background: #f0f0f0; border: none; border-radius: 50%; font-size: 18px; cursor: pointer;
+  display: grid; place-items: center; transition: .2s;
+}
+.legal-close:hover { background: #111; color: #fff; }
 
 /* POP-UP ELEGANTE */
 .wa-popup{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:24px;opacity:0;visibility:hidden;transition:opacity .5s ease,visibility .5s ease;}
@@ -505,26 +501,28 @@ footer{background:#050505;color:#fff;padding:36px 0;}
   .hero-bottom{left:22px;right:22px;bottom:22px}
   .statement-top,.showcase-head,.cap-head,.process-head{flex-direction:column;align-items:flex-start}
   .statement-side{max-width:430px}
-  .price-inner{grid-template-columns:1fr;gap:45px}
+  .price-grid{grid-template-columns:1fr;gap:24px;}
+  .price-plan.highlight{transform:scale(1);}
+  .price-plan.highlight:hover{transform:translateY(-10px);}
   .cap-grid{grid-template-columns:1fr}
   .cap,.cap:not(:first-child){padding:25px 0;border-right:0;border-bottom:1px solid #cfcfcb;min-height:0}
   .cap h3{margin:30px 0 10px}
   .cap:last-child{border-bottom:0}
   .process-row{grid-template-columns:65px 1fr;gap:15px}
   .process-row p{grid-column:2}
-  .footer-row{flex-wrap:wrap}
-  .brand-card{width:200px;height:240px}
-  .brand-card h3{font-size:18px}
+  .footer-row{flex-wrap:wrap; justify-content: center; text-align: center; gap: 15px;}
+  .footer-links { justify-content: center; }
+  .legal-links { justify-content: center; width: 100%; margin-top: 10px;}
+  .text-brand-item { font-size: 32px; padding: 0 20px; }
   .contact-info{grid-template-columns:1fr}
-  
   .referral-visual{flex-direction:column;gap:15px;}
   .ref-card{width:100%;max-width:300px;}
-  
   .quality-grid { grid-template-columns: 1fr; }
-  
   body { cursor: auto !important; }
-  a, button, input, .brand-card, .map-node { cursor: auto !important; }
+  a, button, input, textarea, select, .brand-card, .map-node { cursor: auto !important; }
   #custom-cursor { display: none; }
+  .contact-form { padding: 24px; }
+  .legal-card { padding: 24px; }
 }
 @media(max-width:560px){
   .container{width:calc(100% - 36px)}
@@ -543,36 +541,28 @@ footer{background:#050505;color:#fff;padding:36px 0;}
   .statement-top{margin-bottom:50px}
   .statement h2{font-size:48px}
   .showcase-head{margin-bottom:40px}
-  .brand-card{width:170px;height:210px}
-  .brand-card h3{font-size:16px}
-  .brand-cat{font-size:7px}
-  .brand-card .brand-info{left:12px;right:12px;bottom:12px}
+  .text-brand-item { font-size: 24px; padding: 0 15px; }
   .price-card{padding:25px}
   .process-row h3{font-size:21px}
-  .footer-row{align-items:flex-start;flex-direction:column}
-  .footer-links{flex-wrap:wrap}
   .contact h2{font-size:53px}
-  .contact-actions{flex-direction:column;align-items:stretch}
-  .contact-cta{justify-content:center}
-  
   .map-stage { height: 300px; }
   .constellation-node .node-label { font-size: 9px; padding: 3px 6px; }
   .center-node { width: 60px; height: 60px; }
   .center-node svg { width: 40px; height: 40px; }
-  
   .quality-card { padding: 30px 20px; }
-  
   .wa-popup-card{width:100%;max-height:90vh;overflow-y:auto}
   .wa-popup-image{height:140px}
   .wa-popup-body{padding:24px 22px 22px}
   .wa-popup-body h3{font-size:20px}
   .logo-mark{width:24px;height:24px}
+  .contact-form { padding: 20px; }
+  .form-submit { font-size: 12px; }
+  .plan-price .amount{font-size:48px;}
 }
 @media(prefers-reduced-motion:reduce){
   *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .reveal{opacity:1;transform:none;filter:none}
-  .carousel-track{animation:none}
-  .brand-card{animation:none}
+  .text-carousel-track{animation:none}
   .wire-frame,.wire-core,.wire-node{animation:none}
   .hero-media-slide{animation:none; opacity:.64;}
   .hero-media-slide.active{opacity:.64;}
@@ -585,9 +575,9 @@ footer{background:#050505;color:#fff;padding:36px 0;}
   .ref-card.highlight .icon { animation: none; }
 }
 </style>
-<style id="mobile-x-fix">html, body { max-width: 100%; overflow-x: clip; } img, svg, video { max-width: 100%; height: auto; }</style>
 </head>
 <body>
+
 <!-- CURSOR PERSONALIZADO -->
 <div id="custom-cursor">
   <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -600,7 +590,6 @@ footer{background:#050505;color:#fff;padding:36px 0;}
 </div>
 
 <header>
-<link rel="icon" type="image/png" href="/nuevlogo.png?v=2"><link rel="shortcut icon" type="image/png" href="/nuevlogo.png?v=2">
  <div class="container nav">
   <a class="logo" href="#inicio">
     <span class="logo-mark">
@@ -622,14 +611,14 @@ footer{background:#050505;color:#fff;padding:36px 0;}
   </nav>
   <div class="nav-actions">
     <a class="nav-login" href="#proyectos">Ver proyectos</a>
-    <a class="nav-start" href="https://wa.me/34699849287?text=Hola%20K2%20Studio%2C%20quiero%20empezar%20un%20proyecto%20web." target="_blank" rel="noopener">Empezar</a>
+    <a class="nav-start" href="#contacto">Empezar</a>
     <button class="menu" id="menu" aria-label="Abrir navegación">☰</button>
   </div>
  </div>
 </header>
 <main id="inicio">
 
-<!-- HERO CON EFECTO SCROLL -->
+<!-- HERO -->
 <section class="hero" id="hero">
  <div class="hero-media-wrapper">
    <div class="hero-media-slide active"></div>
@@ -640,7 +629,7 @@ footer{background:#050505;color:#fff;padding:36px 0;}
  <div class="hero-content">
   <div class="reveal in">
    <div class="mono" style="margin-bottom:27px;color:#ddd">K2 STUDIO · DIGITAL DESIGN & DEVELOPMENT</div>
-   <h1>La tecnología WEB avanza. <span class="steel-word">Tu negocio también.</span></h1>
+   <h1>La tecnología avanza. <span class="steel-word">Tu negocio también.</span></h1>
   </div>
  </div>
  <div class="hero-bottom">
@@ -653,7 +642,7 @@ footer{background:#050505;color:#fff;padding:36px 0;}
  </div>
 </section>
 
-<!-- INTRO -->
+<!-- INTRO CON MENSAJE DE VALOR REFORZADO -->
 <section class="intro" id="estudio">
  <div class="intro-inner reveal">
   <div class="wire-art" data-parallax="0.12" aria-hidden="true">
@@ -664,6 +653,7 @@ footer{background:#050505;color:#fff;padding:36px 0;}
   <div class="mono" style="color:#888;margin-bottom:20px">Diseño con intención. Tecnología con propósito.</div>
   <h2>Las marcas que avanzan necesitan una presencia digital <em>a la altura</em>.</h2>
   <p>En K2 Studio convertimos ideas en experiencias web. Unimos diseño, desarrollo y tecnología para crear espacios digitales que representan a cada marca y funcionan en el mundo real. Desde Galicia, para todo el mundo.</p>
+  <p style="margin-top:20px;font-weight:600;color:#fff;font-size:16px;">No solo diseñamos webs. <span style="color:var(--steel-300);">Resolvemos problemas de negocio.</span></p>
  </div>
 </section>
 
@@ -682,7 +672,7 @@ footer{background:#050505;color:#fff;padding:36px 0;}
 
 <div class="section-divider" data-divider></div>
 
-<!-- SHOWCASE -->
+<!-- SHOWCASE ESTILO FORBES -->
 <section class="showcase" id="proyectos">
  <div class="container">
   <div class="showcase-head reveal reveal-left">
@@ -694,49 +684,22 @@ footer{background:#050505;color:#fff;padding:36px 0;}
   </div>
  </div>
 
- <div class="carousel-wrap reveal" data-parallax="0.05">
-  <div class="carousel-track" id="carouselTrack">
-    <div class="brand-card">
-      <div class="brand-bg"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=80" alt="" loading="lazy"></div>
-      <div class="brand-info"><div class="brand-cat">Tecnología · Comercio</div><h3>TodoMovilShop</h3></div>
-    </div>
-    <div class="brand-card">
-      <div class="brand-bg"><img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80" alt="" loading="lazy"></div>
-      <div class="brand-info"><div class="brand-cat">Empresa · Servicios</div><h3>Hermanos Gutiérrez</h3></div>
-    </div>
-    <div class="brand-card">
-      <div class="brand-bg"><img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=600&q=80" alt="" loading="lazy"></div>
-      <div class="brand-info"><div class="brand-cat">Estética · Bienestar</div><h3>Rial Dermoestética</h3></div>
-    </div>
-    <div class="brand-card">
-      <div class="brand-bg"><img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=600&q=80" alt="" loading="lazy"></div>
-      <div class="brand-info"><div class="brand-cat">Tecnología · IA</div><h3>Mytelai</h3></div>
-    </div>
-    <div class="brand-card">
-      <div class="brand-bg"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=600&q=80" alt="" loading="lazy"></div>
-      <div class="brand-info"><div class="brand-cat">Hostelería · Marca</div><h3>El Kalumah</h3></div>
-    </div>
+ <div class="text-carousel-wrap reveal" data-parallax="0.05">
+  <div class="text-carousel-track" id="carouselTrack">
+    <div class="text-brand-item">TodoMovilShop</div>
+    <div class="text-brand-item">Hermanos Gutiérrez</div>
+    <div class="text-brand-item">Rial Dermoestética</div>
+    <div class="text-brand-item">Mytelai</div>
+    <div class="text-brand-item">El Kalumah</div>
+    <div class="text-brand-item">Solar de Casasoá</div>
     
-    <div class="brand-card">
-      <div class="brand-bg"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=80" alt="" loading="lazy"></div>
-      <div class="brand-info"><div class="brand-cat">Tecnología · Comercio</div><h3>TodoMovilShop</h3></div>
-    </div>
-    <div class="brand-card">
-      <div class="brand-bg"><img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80" alt="" loading="lazy"></div>
-      <div class="brand-info"><div class="brand-cat">Empresa · Servicios</div><h3>Hermanos Gutiérrez</h3></div>
-    </div>
-    <div class="brand-card">
-      <div class="brand-bg"><img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=600&q=80" alt="" loading="lazy"></div>
-      <div class="brand-info"><div class="brand-cat">Estética · Bienestar</div><h3>Rial Dermoestética</h3></div>
-    </div>
-    <div class="brand-card">
-      <div class="brand-bg"><img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=600&q=80" alt="" loading="lazy"></div>
-      <div class="brand-info"><div class="brand-cat">Tecnología · IA</div><h3>Mytelai</h3></div>
-    </div>
-    <div class="brand-card">
-      <div class="brand-bg"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=600&q=80" alt="" loading="lazy"></div>
-      <div class="brand-info"><div class="brand-cat">Hostelería · Marca</div><h3>El Kalumah</h3></div>
-    </div>
+    <!-- Set 2 duplicado -->
+    <div class="text-brand-item">TodoMovilShop</div>
+    <div class="text-brand-item">Hermanos Gutiérrez</div>
+    <div class="text-brand-item">Rial Dermoestética</div>
+    <div class="text-brand-item">Mytelai</div>
+    <div class="text-brand-item">El Kalumah</div>
+    <div class="text-brand-item">Solar de Casasoá</div>
   </div>
  </div>
 </section>
@@ -897,37 +860,125 @@ footer{background:#050505;color:#fff;padding:36px 0;}
 
 <div class="section-divider" data-divider></div>
 
-<!-- PRICE -->
+<!-- ============================================================
+   PRECIOS (NUEVA ESTRATEGIA DE 3 PLANES)
+   ============================================================ -->
 <section class="price">
- <div class="container price-inner">
-  <div class="reveal reveal-left">
-    <div class="mono" style="color:#777">04 — Una forma sencilla de empezar</div>
-    <h2>Tu presencia<br>digital empieza<br><em>aquí</em>.</h2>
-    <p class="price-copy">Creemos que un negocio no debería quedarse sin una buena web por tener un presupuesto limitado. Por eso ofrecemos soluciones esenciales desde un precio accesible, sin renunciar al cuidado del diseño.</p>
-    <div class="price-problem">
-      <span class="mono">El problema real</span>
-      <p>Las pequeñas empresas se enfrentan a presupuestos de desarrollo web <strong>desorbitados</strong> que no se ajustan a su realidad. En K2 Studio somos la alternativa <strong>profesional y accesible</strong>: misma calidad, diseño minimalista y tecnología de vanguardia, desde <strong>85 € IVA incluido</strong>.</p>
+ <div class="container">
+  <div class="price-head reveal">
+    <div class="mono" style="color:var(--steel-500);margin-bottom:14px;display:block;">04 — Planes claros, resultados reales</div>
+    <h2>Elige el nivel de <em>protección y crecimiento</em>.</h2>
+    <p>No todos los negocios necesitan lo mismo. Por eso hemos diseñado tres planes flexibles que se adaptan a tu momento actual, con precios accesibles y sin sorpresas.</p>
+  </div>
+
+  <div class="price-grid">
+    <!-- Plan Básico -->
+    <div class="price-plan reveal">
+      <span class="plan-badge basic">Esencial</span>
+      <h3 class="plan-name">Web Básica</h3>
+      <p class="plan-desc">Para negocios que necesitan una presencia digital profesional, rápida y sin complicaciones.</p>
+      <div class="plan-price">
+        <span class="amount">85</span><span class="currency">€</span>
+      </div>
+      <span class="plan-tax">IVA INCLUIDO</span>
+      <div class="plan-rule"></div>
+      <ul class="plan-features">
+        <li>
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span>Seguridad básica (SSL y backups)</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span>Diseño y despliegue de la web</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span><strong>1 cambio de diseño al mes</strong> (solo datos, sin tocar estructura)</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" style="stroke:#ccc;"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          <span style="color:#999;">Sin seguimiento personalizado</span>
+        </li>
+      </ul>
+      <a href="#contacto" class="plan-cta basic">Empezar con Básica</a>
+    </div>
+
+    <!-- Plan Profesional -->
+    <div class="price-plan reveal delay">
+      <span class="plan-badge pro">Recomendado</span>
+      <h3 class="plan-name">Web Profesional</h3>
+      <p class="plan-desc">Para negocios que quieren crecer y necesitan un acompañamiento real y continuo.</p>
+      <div class="plan-price">
+        <span class="amount">150</span><span class="currency">€</span>
+      </div>
+      <span class="plan-tax">IVA INCLUIDO</span>
+      <div class="plan-rule"></div>
+      <ul class="plan-features">
+        <li>
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span>Dominio incluido</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span>Diseño y despliegue de la web</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span><strong>3 cambios al mes</strong> (1 estructural + 2 de datos)</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span><strong>Seguimiento medio-alto</strong> y ayuda continua</span>
+        </li>
+      </ul>
+      <a href="#contacto" class="plan-cta pro">Empezar con Profesional</a>
+    </div>
+
+    <!-- Plan Premium -->
+    <div class="price-plan highlight reveal delay2">
+      <span class="plan-badge premium">Más potente</span>
+      <h3 class="plan-name">Web Premium</h3>
+      <p class="plan-desc">Para negocios que quieren lo máximo en rendimiento, automatización y seguridad.</p>
+      <div class="plan-price">
+        <span class="amount">355</span><span class="currency">€</span>
+      </div>
+      <span class="plan-tax">IVA INCLUIDO</span>
+      <div class="plan-rule"></div>
+      <ul class="plan-features">
+        <li>
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span>Todo lo del plan Profesional</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span><strong>Hasta 5 cambios al mes</strong> (2 estructurales + 3 de datos)</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span><strong>Chat con IA</strong> (asistente virtual 24/7)</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span><strong>Automatización de respuestas en WhatsApp</strong></span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span><strong>Seguridad avanzada</strong> y asistencia rápida por caída de web</span>
+        </li>
+      </ul>
+      <a href="#contacto" class="plan-cta premium">Empezar con Premium</a>
     </div>
   </div>
-  <div class="price-card reveal reveal-right delay">
-    <div class="label">Web esencial · Precio de partida</div>
-    <div class="amount">85 €<small> / desde</small></div>
-    <div class="tax">IVA INCLUIDO</div>
-    <div class="price-rule"></div>
-    <ul class="price-points">
-      <li>Diseño web profesional</li>
-      <li>Adaptación a móvil y tablet</li>
-      <li>Estructura clara y funcional</li>
-      <li>Presupuesto acordado antes de empezar</li>
-    </ul>
-    <a class="black-button steel" href="https://wa.me/34699849287?text=Hola%20K2%20Studio%2C%20quiero%20solicitar%20presupuesto%20para%20una%20web%20esencial." target="_blank" rel="noopener">Solicitar presupuesto <span>↗</span></a>
+
+  <div class="price-note reveal delay3">
+    <p><strong>¿Tienes prisa?</strong> Si necesitas tu web con urgencia, ofrecemos un servicio express con un recargo del <strong>50% sobre el precio base</strong>, dependiendo del nivel de urgencia. Consúltanos sin compromiso.</p>
   </div>
  </div>
 </section>
 
 <div class="section-divider" data-divider></div>
 
-<!-- PANEL DE REFERIDOS REDISEÑADO -->
+<!-- PANEL DE REFERIDOS -->
 <section class="referral" id="referidos">
   <div class="container referral-inner">
     <div class="referral-head reveal">
@@ -1002,33 +1053,53 @@ footer{background:#050505;color:#fff;padding:36px 0;}
 
 <div class="section-divider" data-divider></div>
 
-<!-- CONTACT -->
+<!-- CONTACT CON FORMULARIO Y URGENCIA -->
 <section class="contact" id="contacto">
  <div class="contact-inner reveal">
   <div class="contact-badge"><span class="dot"></span>Disponible para nuevos proyectos</div>
   <div class="mono" style="color:var(--steel-500);margin-bottom:14px">06 — Hablemos</div>
   <h2>Todo empieza<br>con una <em>buena idea</em>.</h2>
-  <p>Cuéntanos qué quieres construir. Estamos preparados para proyectos pequeños, grandes y todo lo que hay entre medias.</p>
-  <div class="contact-actions">
-    <a class="contact-cta" href="https://wa.me/34699849287?text=Hola%20K2%20Studio%2C%20quiero%20empezar%20un%20proyecto%20web." target="_blank" rel="noopener">
+  <p>Cuéntanos qué quieres construir. Rellena el formulario y te enviaremos una propuesta clara y sin compromiso.</p>
+
+  <!-- Formulario de contacto -->
+  <form class="contact-form" id="contactForm">
+    <div class="form-group">
+      <label for="name">Tu nombre / Negocio</label>
+      <input type="text" id="name" name="Nombre" placeholder="Ej. Panadería Paco" required>
+    </div>
+    <div class="form-group">
+      <label for="email">Tu correo electrónico</label>
+      <input type="email" id="email" name="Email" placeholder="paco@panaderiapaco.es" required>
+    </div>
+    <div class="form-group">
+      <label for="message">¿Qué necesitas?</label>
+      <textarea id="message" name="Mensaje" placeholder="Cuéntanos sobre tu proyecto, objetivos, plazos..." required></textarea>
+    </div>
+    <button type="submit" class="form-submit" id="submitBtn">
+      <span id="submitText">Abrir Gmail</span>
+      <svg id="submitIcon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+    </button>
+  </form>
+
+  <!-- Urgencia WhatsApp -->
+  <div class="contact-urgency reveal delay">
+    <span class="mono">¿Es urgente? Hablemos ahora.</span>
+    <a class="contact-cta urgent" href="https://wa.me/34699849287?text=Hola%20K2%20Studio%2C%20tengo%20una%20consulta%20urgente%20sobre%20mi%20web." target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 6.32A7.85 7.85 0 0 0 12.05 4a7.94 7.94 0 0 0-6.9 11.9L4 20l4.2-1.1a7.9 7.9 0 0 0 3.85 1h.01a7.94 7.94 0 0 0 5.54-13.58ZM12.06 18.5a6.6 6.6 0 0 1-3.36-.92l-.24-.14-2.5.65.67-2.43-.16-.25a6.6 6.6 0 1 1 12.24-3.5 6.6 6.6 0 0 1-6.65 6.59Z"/></svg>
       Escribir por WhatsApp
     </a>
-    <a class="contact-cta secondary" href="mailto:team.k2studio@gmail.com?subject=Proyecto%20web%20-%20K2%20Studio">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4-8 5-8-5V6l8 5 8-5v2Z"/></svg>
-      Enviar email
-    </a>
   </div>
-  <div class="contact-info">
+
+  <div class="contact-info" style="margin-top: 60px;">
+    <div class="contact-info-card">
+      <span class="mono">Email directo</span>
+      <div class="value">team.k2studio@gmail.com</div>
+      <div class="sub">Para propuestas detalladas</div>
+    </div>
     <div class="contact-info-card">
       <span class="mono">WhatsApp</span>
       <div class="value">699 849 287</div>
       <div class="sub">Respuesta en menos de 24 h</div>
-    </div>
-    <div class="contact-info-card">
-      <span class="mono">Email</span>
-      <div class="value">team.k2studio@gmail.com</div>
-      <div class="sub">Para propuestas detalladas</div>
     </div>
     <div class="contact-info-card">
       <span class="mono">Ubicación</span>
@@ -1060,11 +1131,75 @@ footer{background:#050505;color:#fff;padding:36px 0;}
     <a href="#servicios">Soluciones</a>
     <a href="#contacto">Contacto</a>
   </div>
+  <div class="legal-links">
+    <button onclick="openLegal('aviso')">Aviso Legal</button>
+    <button onclick="openLegal('privacidad')">Política de Privacidad</button>
+  </div>
   <div class="copyright">© <span id="year"></span> K2 STUDIO — GALICIA, ESPAÑA</div>
  </div>
 </footer>
 
-<!-- POP-UP CON LOGO -->
+<!-- MODAL AVISO LEGAL -->
+<div class="legal-modal" id="modalAviso">
+  <div class="legal-card">
+    <button class="legal-close" onclick="closeLegal('aviso')">×</button>
+    <h2>Aviso Legal</h2>
+    <p><strong>En cumplimiento del artículo 10 de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y Comercio Electrónico (LSSI-CE), se informa:</strong></p>
+    <h3>1. Datos del titular</h3>
+    <p><strong>Denominación social:</strong> K2 Studio<br>
+    <strong>NIF/CIF:</strong> [Pendiente de completar]<br>
+    <strong>Domicilio:</strong> Galicia, España<br>
+    <strong>Correo electrónico:</strong> team.k2studio@gmail.com<br>
+    <strong>Teléfono:</strong> 699 849 287</p>
+    
+    <h3>2. Objeto</h3>
+    <p>El presente sitio web tiene como finalidad la presentación de los servicios de diseño, desarrollo y protección web ofrecidos por K2 Studio, así como la puesta a disposición de los usuarios de un medio de contacto para solicitar información o presupuestos.</p>
+
+    <h3>3. Propiedad intelectual</h3>
+    <p>Todos los contenidos de este sitio web (textos, imágenes, logotipos, diseño, estructura, etc.) son propiedad de K2 Studio o de terceros que han autorizado su uso, y están protegidos por los derechos de propiedad intelectual e industrial. Queda prohibida su reproducción, distribución o modificación sin autorización expresa.</p>
+
+    <h3>4. Responsabilidad</h3>
+    <p>K2 Studio no se hace responsable del mal uso que se realice de los contenidos de este sitio web ni de los daños o perjuicios que puedan derivarse del mismo. Asimismo, no garantiza la ausencia de virus u otros elementos que puedan causar daños en los sistemas informáticos de los usuarios.</p>
+
+    <h3>5. Legislación aplicable y jurisdicción</h3>
+    <p>La relación entre K2 Studio y el usuario se regirá por la normativa española vigente. Para la resolución de cualquier controversia, las partes se someterán a los Juzgados y Tribunales de Galicia.</p>
+  </div>
+</div>
+
+<!-- MODAL POLÍTICA DE PRIVACIDAD -->
+<div class="legal-modal" id="modalPrivacidad">
+  <div class="legal-card">
+    <button class="legal-close" onclick="closeLegal('privacidad')">×</button>
+    <h2>Política de Privacidad</h2>
+    <p><strong>En cumplimiento del Reglamento (UE) 2016/679 (RGPD) y la Ley Orgánica 3/2018 (LOPDGDD), se informa:</strong></p>
+
+    <h3>1. Responsable del tratamiento</h3>
+    <p><strong>Identidad:</strong> K2 Studio<br>
+    <strong>Correo electrónico:</strong> team.k2studio@gmail.com</p>
+
+    <h3>2. Finalidad del tratamiento</h3>
+    <p>Los datos personales que nos facilites a través del formulario de contacto serán utilizados únicamente para:</p>
+    <ul>
+      <li>Responder a tu solicitud de información o presupuesto.</li>
+      <li>Gestionar la relación comercial si finalmente contratas nuestros servicios.</li>
+    </ul>
+
+    <h3>3. Base legal</h3>
+    <p>La base legal para el tratamiento de tus datos es el <strong>consentimiento</strong> que otorgas al enviar el formulario, así como el interés legítimo en responder a tu consulta.</p>
+
+    <h3>4. Conservación de los datos</h3>
+    <p>Los datos se conservarán durante el tiempo necesario para atender tu solicitud y, posteriormente, durante los plazos legalmente establecidos. Si no se formaliza ninguna relación, se eliminarán en un plazo máximo de 12 meses.</p>
+
+    <h3>5. Destinatarios</h3>
+    <p>No se cederán datos a terceros, salvo obligación legal. El envío del formulario utiliza el protocolo <code>mailto:</code>, lo que implica que los datos se envían directamente a nuestro correo electrónico a través de tu cliente de correo, sin que K2 Studio almacene los datos en un servidor propio.</p>
+
+    <h3>6. Derechos del usuario</h3>
+    <p>Puedes ejercer tus derechos de acceso, rectificación, supresión, limitación, portabilidad y oposición enviando un correo electrónico a <strong>team.k2studio@gmail.com</strong>, indicando el derecho que deseas ejercer y adjuntando una copia de tu DNI.</p>
+    <p>También tienes derecho a presentar una reclamación ante la Agencia Española de Protección de Datos (AEPD) si consideras que el tratamiento no es conforme a la normativa.</p>
+  </div>
+</div>
+
+<!-- POP-UP ELEGANTE (BIENVENIDA) -->
 <div class="wa-popup" id="waPopup" role="dialog" aria-modal="true" aria-labelledby="waPopupTitle">
   <div class="wa-popup-backdrop" data-wa-close></div>
   <div class="wa-popup-card">
@@ -1100,7 +1235,7 @@ footer{background:#050505;color:#fff;padding:36px 0;}
 // CURSOR PERSONALIZADO INTELIGENTE
 // ============================================================
 const cursor = document.getElementById('custom-cursor');
-const hoverElements = document.querySelectorAll('a, button, .brand-card, .cap, .constellation-node, .ref-card, .quality-card');
+const hoverElements = document.querySelectorAll('a, button, input, textarea, .ref-card, .quality-card, .text-brand-item');
 
 document.addEventListener('mousemove', (e) => {
   cursor.style.left = e.clientX + 'px';
@@ -1112,15 +1247,18 @@ document.addEventListener('mousemove', (e) => {
   let isDark = false;
   let current = el;
   while (current && current !== document.body) {
-    if (current.matches('header, .intro, .showcase, .map-section, .process, footer')) {
+    if (current.matches('header, .intro, .showcase, .map-section, .process, footer, .quality-section')) {
       isDark = true;
       break;
     }
     current = current.parentElement;
   }
   
-  if (el.closest('.brand-card') || el.closest('.wa-popup-card') || el.closest('.hero')) {
-    isDark = !el.closest('.wa-popup-card'); 
+  if (el.closest('.wa-popup-card') || el.closest('.legal-card')) {
+    isDark = false; 
+  }
+  if (el.closest('.hero')) {
+    isDark = true;
   }
 
   if (isDark) {
@@ -1219,7 +1357,7 @@ const refObserver = new IntersectionObserver((entries) => {
 refCards.forEach(card => refObserver.observe(card));
 
 // ============================================================
-// EFECTO SCROLL DEL HERO (SE REDUCE Y MUEVE SUAVEMENTE)
+// EFECTO SCROLL DEL HERO
 // ============================================================
 const hero = document.getElementById('hero');
 
@@ -1227,21 +1365,14 @@ function updateHeroScroll() {
   const scrollY = window.scrollY;
   const heroHeight = hero.offsetHeight;
   
-  // Calculamos el progreso del scroll en los primeros 600px
   const progress = Math.min(scrollY / (heroHeight * 0.8), 1);
-  
-  // Escala (de 1 a 0.85)
   const scale = 1 - (progress * 0.15);
-  
-  // Desplazamiento vertical
   const translateY = progress * -30; 
   
-  // Efecto visual
   hero.style.transform = `translateY(${translateY}px) scale(${scale})`;
   hero.style.opacity = 1 - (progress * 0.3);
   hero.style.borderRadius = `0 0 ${15 + (progress * 15)}px ${15 + (progress * 15)}px`;
   
-  // Desvanecer texto inferior
   const heroBottom = hero.querySelector('.hero-bottom');
   if (heroBottom) heroBottom.style.opacity = 1 - progress;
 }
@@ -1257,6 +1388,66 @@ window.addEventListener('scroll', () => {
   }
 }, { passive: true });
 updateHeroScroll();
+
+// ============================================================
+// LÓGICA DE MODALES LEGALES
+// ============================================================
+function openLegal(type) {
+  const modal = document.getElementById(type === 'aviso' ? 'modalAviso' : 'modalPrivacidad');
+  if (modal) {
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+}
+function closeLegal(type) {
+  const modal = document.getElementById(type === 'aviso' ? 'modalAviso' : 'modalPrivacidad');
+  if (modal) {
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+}
+// Cerrar al hacer clic fuera
+document.querySelectorAll('.legal-modal').forEach(modal => {
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) {
+      modal.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+  });
+});
+
+// ============================================================
+// FORMULARIO DE CONTACTO (Abre Gmail con plantilla)
+// ============================================================
+const contactForm = document.getElementById('contactForm');
+const submitBtn = document.getElementById('submitBtn');
+const submitText = document.getElementById('submitText');
+
+if (contactForm) {
+  contactForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    
+    // Feedback visual
+    submitBtn.disabled = true;
+    submitText.textContent = "Abriendo Gmail...";
+    
+    const name = document.getElementById('name').value;
+    const email = document.getElementById('email').value;
+    const message = document.getElementById('message').value;
+    
+    const subject = encodeURIComponent(`Nueva propuesta web de ${name}`);
+    const body = encodeURIComponent(`Nombre/Negocio: ${name}\nEmail: ${email}\n\nMensaje:\n${message}`);
+    
+    // Abrir Gmail directamente en el navegador
+    window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=team.k2studio@gmail.com&su=${subject}&body=${body}`, '_blank');
+    
+    // Restaurar el botón
+    setTimeout(() => {
+      submitBtn.disabled = false;
+      submitText.textContent = "Abrir Gmail";
+    }, 3000);
+  });
+}
 
 // ============================================================
 // MENÚ
@@ -1298,8 +1489,8 @@ function updateParallax(){
 function onScrollParallax(){if(!tickingParallax && !reduceMotion){window.requestAnimationFrame(updateParallax);tickingParallax = true}}
 if(!reduceMotion){window.addEventListener('scroll', onScrollParallax, {passive:true});window.addEventListener('resize', onScrollParallax);updateParallax()}
 
-// CARRUSEL MARCAS
-const carouselWrap = document.querySelector('.carousel-wrap');
+// CARRUSEL DE TEXTO
+const carouselWrap = document.querySelector('.text-carousel-wrap');
 const carouselTrack = document.getElementById('carouselTrack');
 if (carouselWrap && carouselTrack && !reduceMotion) {
   carouselWrap.addEventListener('mouseenter', () => {carouselTrack.style.animationPlayState = 'paused'});
