@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.studiok2.es/">
 <meta name="theme-color" content="#08090B">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Crect width='60' height='60' rx='14' fill='%2308090B'/%3E%3Cpath fill='%23fff' d='M10 32 8 8l16 12q6-2 12 0L52 8 50 32q2 8-4 14-8 8-16 8t-16-8q-6-6-4-14z'/%3E%3Cpath fill='%234B9DCE' d='M19 31q5-6 9 0-4 6-9 0zm13 0q4-6 9 0-5 6-9 0z'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234B9DCE'/%3E%3Cstop offset='1' stop-color='%2317618C'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M50 5L93 30v40L50 95 7 70V30z'/%3E%3Cpath fill='%23fff' d='M50 15l35 20v30L50 85 15 65V35z' opacity='.2'/%3E%3C/svg%3E">
 <style>
 :root{--bg:#08090B;--tx:#fff;--soft:#F4F5F6;--mut:#9299A3;--blue:#17618C;--lit:#4B9DCE;--deep:#102B40;--ln:#1b222b;--sans:"Avenir Next","Segoe UI Variable Display","Helvetica Neue",Arial,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
 *{box-sizing:border-box;margin:0}
@@ -25,8 +25,9 @@ header,main,footer,.nav{position:relative;z-index:1}
 .w{max-width:1180px;margin:0 auto;padding:0 28px}
 .nav{position:sticky;top:0;z-index:40;backdrop-filter:blur(16px);background:rgba(8,9,11,.7);border-bottom:1px solid var(--ln)}
 .nav .w{display:flex;justify-content:space-between;align-items:center;height:66px;gap:14px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.5px;text-decoration:none}
-.logo svg{width:30px;height:30px}
+.logo{display:flex;align-items:center;gap:12px;font-weight:800;font-size:20px;letter-spacing:-.5px;text-decoration:none}
+.logo svg{width:32px;height:32px;transition:transform .4s}
+.logo:hover svg{transform:rotate(15deg) scale(1.1)}
 .nav nav{display:flex;align-items:center;gap:26px}
 .nav nav a{text-decoration:none;color:var(--mut);font-size:15px;font-weight:600;transition:color .2s}
 .nav nav a:hover{color:var(--tx)}
@@ -42,15 +43,13 @@ section{padding:120px 0;position:relative}
 h1{font-size:clamp(40px,7vw,98px);font-weight:800;line-height:.98;letter-spacing:-.05em;background:linear-gradient(180deg,#fff 40%,#8d97a4);-webkit-background-clip:text;background-clip:text;color:transparent}
 h2{font-size:clamp(32px,5vw,66px);font-weight:800;letter-spacing:-.045em;line-height:1;margin:14px 0 18px}
 .lead{color:var(--mut);max-width:52ch;font-size:clamp(17px,2vw,21px)}
-/* hero */
+/* Fondo aurora */
+.aurora{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.aurora::before,.aurora::after{content:"";position:absolute;width:60vw;height:60vw;border-radius:50%;filter:blur(100px);opacity:.3;animation:float 20s infinite alternate ease-in-out}
+.aurora::before{background:var(--lit);top:-20%;left:-10%}
+.aurora::after{background:#c2477a;bottom:-20%;right:-10%;animation-delay:-10s}
+@keyframes float{0%{transform:translate(0,0) scale(1)}100%{transform:translate(10vw,10vh) scale(1.2)}}
 .hero{min-height:calc(100vh - 66px);display:flex;flex-direction:column;justify-content:center;padding:70px 0 0;overflow:hidden}
-.bg{position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 80% 60% at 70% 20%,rgba(23,97,140,.35),transparent 70%)}
-.bg:before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--ln) 1px,transparent 1px),linear-gradient(90deg,var(--ln) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse 70% 70% at 50% 40%,#000,transparent);animation:gd 20s linear infinite}
-@keyframes gd{to{background-position:64px 64px}}
-.orb{position:absolute;border-radius:50%;filter:blur(70px);animation:ob 14s ease-in-out infinite alternate}
-.orb.a{width:380px;height:380px;background:rgba(75,157,206,.25);right:8%;top:10%}
-.orb.b{width:300px;height:300px;background:rgba(23,97,140,.3);left:4%;bottom:10%;animation-delay:-6s}
-@keyframes ob{to{transform:translate(-50px,40px) scale(1.15)}}
 .hero .sub{margin:26px 0 34px;max-width:36ch;color:#b6bdc7;font-size:clamp(18px,2.2vw,24px)}
 /* Suky */
 .stage{position:relative;height:170px;margin-top:30px}
@@ -109,18 +108,20 @@ h2{font-size:clamp(32px,5vw,66px);font-weight:800;letter-spacing:-.045em;line-he
 #chat header{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--ln);font-weight:700}
 #chat header button{background:none;border:0;color:var(--mut);font-size:22px;cursor:pointer}
 .msgs{padding:16px 18px;max-height:260px;overflow:auto;font-size:15px;line-height:1.5}
-.msgs p{background:#18212b;padding:10px 14px;border-radius:14px 14px 14px 4px;margin-bottom:10px}
+.msgs p{background:#18212b;padding:10px 14px;border-radius:14px 14px 14px 4px;margin-bottom:10px;animation:msgIn .3s ease-out}
 .msgs p.u{background:var(--blue);margin-left:30px;border-radius:14px 14px 4px 14px}
+@keyframes msgIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .qs{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 16px}
-.qs button{font:600 13px var(--sans);padding:8px 13px;border-radius:999px;border:1px solid #33404d;background:transparent;color:var(--tx);cursor:pointer}
-.qs button:hover{border-color:var(--lit);background:rgba(75,157,206,.12)}
+.qs button{font:600 13px var(--sans);padding:8px 13px;border-radius:999px;border:1px solid #33404d;background:transparent;color:var(--tx);cursor:pointer;transition:.2s}
+.qs button:hover{border-color:var(--lit);background:rgba(75,157,206,.12);transform:translateY(-2px)}
 .msgs a{color:var(--lit)}
 /* servicios pro interactivos */
-.pros-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;margin-top:44px}
-.pro-card{border:1px solid var(--ln);border-radius:24px;padding:32px;background:linear-gradient(180deg,#0d1217,#08090B);transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s,border-color .4s;position:relative;overflow:hidden;cursor:pointer}
-.pro-card:hover{transform:translateY(-8px);border-color:var(--lit);box-shadow:0 20px 40px rgba(75,157,206,.15)}
-.pro-card::before{content:"";position:absolute;top:0;left:0;width:100%;height:4px;background:linear-gradient(90deg,var(--lit),var(--blue));opacity:0;transition:opacity .4s}
+.pros-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;margin-top:44px;perspective:1000px}
+.pro-card{border:1px solid var(--ln);border-radius:24px;padding:32px;background:linear-gradient(180deg,#0d1217,#08090B);transition:border-color .4s, box-shadow .4s;position:relative;overflow:hidden;transform-style:preserve-3d;}
+.pro-card::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--x, 50%) var(--y, 50%), rgba(75,157,206,.15), transparent 60%);opacity:0;transition:opacity .4s;pointer-events:none;z-index:0}
 .pro-card:hover::before{opacity:1}
+.pro-card:hover{border-color:var(--lit);box-shadow:0 20px 40px rgba(75,157,206,.1)}
+.pro-card > *{position:relative;z-index:1}
 .pro-tag{font:600 11px var(--mono);color:var(--lit);letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px;display:block}
 .pro-title{font-size:28px;font-weight:800;letter-spacing:-.03em;margin-bottom:8px}
 .pro-price{font-size:20px;font-weight:700;color:var(--mut);margin-bottom:24px}
@@ -131,7 +132,8 @@ h2{font-size:clamp(32px,5vw,66px);font-weight:800;letter-spacing:-.045em;line-he
 /* suky + contacto */
 .suky-s{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
 .cc{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin:44px 0}
-.cc div{border:1px solid var(--ln);border-radius:18px;padding:22px;background:#0d1217}
+.cc div{border:1px solid var(--ln);border-radius:18px;padding:22px;background:#0d1217;transition:transform .3s}
+.cc div:hover{transform:translateY(-5px);border-color:var(--lit)}
 .cc small{display:block;color:var(--mut)}
 .cc a{font-weight:700;text-decoration:none;word-break:break-all}
 .cc a:hover{color:var(--lit)}
@@ -148,11 +150,15 @@ footer strong{display:block;color:var(--tx);font-size:22px;letter-spacing:-.03em
 <div id="prog"></div><div id="glow"></div>
 
 <div class="nav"><div class="w">
- <a class="logo" href="#top" aria-label="K2 Studio"><svg viewBox="0 0 60 60" aria-hidden="true"><path fill="#fff" d="M10 32 8 8l16 12q6-2 12 0L52 8 50 32q2 8-4 14-8 8-16 8t-16-8q-6-6-4-14z"/><path fill="#4B9DCE" d="M19 31q5-6 9 0-4 6-9 0zm13 0q4-6 9 0-5 6-9 0z"/></svg>K2 Studio</a>
+ <a class="logo" href="#top" aria-label="K2 Studio">
+  <svg viewBox="0 0 100 100"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4B9DCE"/><stop offset="1" stop-color="#17618C"/></linearGradient></defs><path fill="url(#g)" d="M50 5L93 30v40L50 95 7 70V30z"/><path fill="#fff" d="M50 15l35 20v30L50 85 15 65V35z" opacity=".2"/></svg>
+  K2 Studio
+ </a>
  <nav><a href="#servicios">Servicios</a><a href="#contacto">Contacto</a><a class="btn main sm" href="#contacto">Hablemos</a></nav>
 </div></div>
 
 <header id="top" class="hero">
+ <div class="aurora"></div>
  <div class="bg" aria-hidden="true"><div class="orb a"></div><div class="orb b"></div></div>
  <div class="w">
   <p class="mono rv">Estudio tecnológico · Galicia</p>
@@ -164,12 +170,14 @@ footer strong{display:block;color:var(--tx);font-size:22px;letter-spacing:-.03em
 </header>
 
 <main>
-<section id="servicios"><div class="w">
+<section id="servicios">
+ <div class="aurora" style="opacity:.5"></div>
+ <div class="w">
  <p class="mono rv">Servicios profesionales</p>
  <h2 class="rv" style="max-width:14em">Soluciones a medida. Tecnología de primer nivel.</h2>
  <p class="lead rv">Aquí K2 Studio hace el trabajo por ti: diseño, desarrollo y automatización adaptados a tu negocio.</p>
  
- <div class="pros-grid rv">
+ <div class="pros-grid rv" id="pros-container">
   <!-- Plan Basic -->
   <div class="pro-card">
    <span class="pro-tag">Diseño Profesional</span>
@@ -222,7 +230,9 @@ footer strong{display:block;color:var(--tx);font-size:22px;letter-spacing:-.03em
  <div class="stage" id="st-suky" data-x="30" data-say="Pulsa sobre mí y te ayudo." style="height:230px"></div>
 </div></section>
 
-<section id="contacto"><div class="w">
+<section id="contacto">
+ <div class="aurora" style="opacity:.3"></div>
+ <div class="w">
  <p class="mono rv">Contacto</p>
  <h2 class="rv">¿Hablamos?</h2>
  <p class="lead rv">Trabajamos de forma remota para todo el mundo. Respondemos en menos de 24 horas.</p>
@@ -236,7 +246,6 @@ footer strong{display:block;color:var(--tx);font-size:22px;letter-spacing:-.03em
  <div>Aviso legal · Privacidad · Cookies <span title="Pendiente de redactar">(pendientes de redactar)</span></div>
 </div></footer>
 
-<!-- Suky: una sola instancia que se mueve entre escenarios (.stage) -->
 <button id="suky" aria-label="Suky, asistente de K2 Studio. Pulsa para pedir ayuda">
  <span class="say" id="say" role="status"></span>
  <svg class="ps" viewBox="0 0 220 260" aria-hidden="true"><g fill="#030405"><path d="M84 132C58 156 52 204 62 252h96c10-50 2-104-22-120z"/><path class="tl" d="M150 246c52 4 64-52 34-70-12-7-22 2-14 12" fill="none" stroke="#030405" stroke-width="14" stroke-linecap="round"/><g class="hd"><ellipse cx="110" cy="96" rx="48" ry="42"/><g class="ear l" style="transform-origin:78px 70px"><path d="M66 86 58 24l42 32z"/></g><g class="ear r" style="transform-origin:142px 70px"><path d="M154 86 162 24l-42 32z"/></g></g></g>
@@ -254,9 +263,9 @@ const CFG = {
   iva: "IVA no incluido"
 };
 const AYUDA = {
- "¿Qué servicios ofrecéis?":"Ofrecemos tres planes profesionales: Basic (100 €/mes) para diseño y desarrollo, Pro (150 €/mes) que añade analíticas y automatizaciones, y Personalizado (455 €/mes) con IA avanzada y gestión de contenidos.",
- "¿Cómo contactar?":"Escríbenos a <a href='mailto:team.k2studio@gmail.com'>team.k2studio@gmail.com</a> o por <a target='_blank' rel='noopener' href='https://wa.me/34699849287'>WhatsApp</a>. Respondemos en menos de 24 horas.",
- "¿Trabajáis en toda España?":"¡Sí! Trabajamos de forma remota para todo el mundo desde Galicia. Podemos gestionar tu proyecto estés donde estés."
+ "¿Qué servicios ofrecéis? 💼":"Ofrecemos tres planes profesionales para que elijas el que mejor se adapta a ti: <br><br>🚀 <strong>Basic (100€)</strong>: Te hacemos la web y la mantenemos.<br>📈 <strong>Pro (150€)</strong>: Añade analíticas, seguridad y automatizaciones.<br>🧠 <strong>Personalizado (455€)</strong>: IA avanzada y gestión total.",
+ "¿Cómo contacto con vosotros? 📞":"¡Muy fácil! Escríbenos a <a href='mailto:team.k2studio@gmail.com'>team.k2studio@gmail.com</a> o mándanos un <a target='_blank' rel='noopener' href='https://wa.me/34699849287'>WhatsApp directo</a>. Solemos responder en menos de 24 horas. 😉",
+ "¿Trabajáis en toda España? 🌍":"¡Sí! Estamos en Galicia, pero trabajamos de forma 100% remota para todo el mundo. La distancia no es un problema para crear algo increíble. 💻"
 };
 const $ = id => document.getElementById(id);
 const E = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -314,16 +323,60 @@ sk.addEventListener("click", () => {
 });
 
 const chat = $("chat");
-function abre() { chat.classList.add("on"); }
+let chatOpened = false;
+function abre() { 
+  chat.classList.add("on"); 
+  if(!chatOpened) {
+    setTimeout(() => {
+      $("msgs").insertAdjacentHTML("beforeend", `<p>¡Miau! 🐾 ¿En qué puedo ayudarte hoy? Pulsa en una de las opciones de abajo si quieres ir rápido. 👇</p>`);
+      $("msgs").scrollTop = 1e6;
+    }, 600);
+    chatOpened = true;
+  }
+}
 sk.addEventListener("click", abre); $("ask").addEventListener("click", abre); $("x").onclick = () => chat.classList.remove("on");
 addEventListener("keydown", e => e.key === "Escape" && chat.classList.remove("on"));
 $("qs").innerHTML = Object.keys(AYUDA).map(k => `<button>${E(k)}</button>`).join("");
-$("qs").onclick = e => { const b = e.target.closest("button"); if (!b) return; $("msgs").insertAdjacentHTML("beforeend", `<p class="u">${E(b.textContent)}</p><p>${AYUDA[b.textContent]}</p>`); $("msgs").scrollTop = 1e6; };
+$("qs").onclick = e => { 
+  const b = e.target.closest("button"); 
+  if (!b) return; 
+  $("msgs").insertAdjacentHTML("beforeend", `<p class="u">${E(b.textContent)}</p>`); 
+  $("msgs").scrollTop = 1e6;
+  setTimeout(() => {
+    $("msgs").insertAdjacentHTML("beforeend", `<p>${AYUDA[b.textContent]}</p>`); 
+    $("msgs").scrollTop = 1e6;
+  }, 500); // Pequeño delay para simular que está escribiendo
+};
 
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold: .15});
 document.querySelectorAll(".rv").forEach(el => io.observe(el));
 addEventListener("scroll", () => { $("prog").style.width = scrollY / (document.documentElement.scrollHeight - innerHeight) * 100 + "%"; }, {passive: true});
 addEventListener("pointermove", e => { $("glow").style.transform = `translate(${e.clientX}px,${e.clientY}px)`; }, {passive: true});
+
+// Efecto 3D interactivo en las tarjetas de servicios
+document.querySelectorAll('.pro-card').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    
+    // Para el resplandor interior
+    card.style.setProperty('--x', `${x}px`);
+    card.style.setProperty('--y', `${y}px`);
+    
+    // Para la inclinación 3D
+    const centerX = rect.width / 2;
+    const centerY = rect.height / 2;
+    const rotateX = ((y - centerY) / centerY) * -5;
+    const rotateY = ((x - centerX) / centerX) * 5;
+    
+    card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+  });
+  
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = 'rotateX(0) rotateY(0) scale(1)';
+  });
+});
 </script>
 </body>
 </html>
